@@ -1,0 +1,6 @@
+{
+  "name": "Penalaran Umum Gacor Mister Jonas 2",
+  "description": "Aplikasi latihan dan try out Penalaran Umum SNBT 2027 oleh Mister Jonas lengkap dengan stimulus visual, narator multibahasa, pembahasan formal & cara cepat, serta penilaian IRT 200–800.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

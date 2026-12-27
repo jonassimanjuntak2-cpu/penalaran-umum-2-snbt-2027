@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #061224;
+  --color-navy-900: #0b1d3a;
+  --color-navy-800: #112a54;
+  --color-navy-700: #1b3d73;
+  --color-electric-600: #1d4ed8;
+  --color-electric-500: #2563eb;
+  --color-cyan-500: #06b6d4;
+  --color-cyan-400: #22d3ee;
+}
+
+@keyframes beam-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes beam-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+/* Smooth mechanical travelling-light outline (compositor-only transform) */
+.question-beam-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  padding: 2.5px;
+  background: #112a54;
+  box-shadow: 0 10px 26px -10px rgba(14, 165, 233, 0.25), 0 4px 12px -4px rgba(11, 29, 58, 0.12);
+}
+
+.question-beam-frame::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    #0b1d3a 0deg,
+    #1d4ed8 55deg,
+    #06b6d4 105deg,
+    #38bdf8 130deg,
+    #6366f1 175deg,
+    #0b1d3a 225deg,
+    #0ea5e9 285deg,
+    #22d3ee 325deg,
+    #0b1d3a 360deg
+  );
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation: beam-spin 9s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.question-beam-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1rem - 2.5px);
+  background: #ffffff;
+}
+
+.question-beam-cover-inner {
+  position: relative;
+  z-index: 1;
+  border-radius: calc(1rem - 2.5px);
+}
+
+.stimulus-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+}
+
+.stimulus-scan-bar {
+  position: relative;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, #0b1d3a, #2563eb, #06b6d4, #0b1d3a);
+  overflow: hidden;
+}
+
+.stimulus-scan-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  animation: beam-sweep 4.5s ease-in-out infinite;
+}
+
+.cover-grid-bg {
+  background-color: #061224;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(6, 182, 212, 0.24) 0%, transparent 48%),
+    linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-beam-frame::before,
+  .stimulus-scan-bar::after {
+    animation: none;
+  }
+}
+
+/* Smooth scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
